@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<p style="color: #888; font-size: 14px;">Joueur : <strong>{{ pseudo }}</strong></p>
+<h1>{{ titre }}</h1>
+<div class="alert" style="white-space: pre-line; font-size: 18px; line-height: 1.5;">
+    {{ contenu }}
+</div>
+
+{% if message %}
+    <div class="alert {% if succes %}success{% endif %}">{{ message }}</div>
+{% endif %}
+
+{% if not succes %}
+    <form method="POST">
+        <input type="text" name="reponse" placeholder="Ta réponse..." required autocomplete="off">
+        <button type="submit">Valider la réponse</button>
+    </form>
+{% else %}
+    <p>Temps final enregistré : <strong>{{ temps }} secondes</strong>.</p>
+{% endif %}
+{% endblock %}

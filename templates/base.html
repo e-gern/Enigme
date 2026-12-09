@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Énigme de Soirée</title>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #121212; color: #f0f0f0; margin: 0; padding: 20px; display: flex; justify-content: center; }
+        .container { max-width: 600px; width: 100%; background: #1e1e1e; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        h1, h2 { color: #bb86fc; margin-top: 0; }
+        input[type="text"], textarea { width: 100%; padding: 12px; margin: 10px 0 20px; border-radius: 6px; border: 1px solid #333; background: #2c2c2c; color: #fff; box-sizing: border-box; font-size: 16px; }
+        button { background: #bb86fc; color: #000; border: none; padding: 12px 20px; font-size: 16px; font-weight: bold; border-radius: 6px; cursor: pointer; width: 100%; }
+        button:hover { background: #9965f4; }
+        button.danger { background: #cf6679; margin-top: 10px; }
+        .alert { padding: 12px; border-radius: 6px; margin-bottom: 15px; background: #2c2c2c; border-left: 4px solid #bb86fc; }
+        .success { border-left-color: #03dac6; color: #03dac6; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { text-align: left; padding: 10px; border-bottom: 1px solid #333; }
+        .qr-box { text-align: center; background: #fff; padding: 15px; border-radius: 8px; margin: 15px 0; color: #000; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

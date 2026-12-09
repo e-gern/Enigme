@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Panneau Maître du Jeu</h1>
+
+<div class="qr-box">
+    <img src="data:image/png;base64,{{ qr_code }}" alt="QR Code" style="max-width: 200px;">
+    <p style="margin: 5px 0 0; font-weight: bold;">{{ url_jeu }}</p>
+</div>
+
+<h2>Modifier l'énigme</h2>
+<form method="POST">
+    <input type="hidden" name="action" value="update">
+    <label>Titre :</label>
+    <input type="text" name="titre" value="{{ data.titre }}" required>
+    <label>Texte de l'énigme :</label>
+    <textarea name="contenu" rows="4" required>{{ data.contenu }}</textarea>
+    <label>Réponse attendue (insensible à la casse) :</label>
+    <input type="text" name="reponse" value="{{ data.reponse }}" required>
+    <button type="submit">Enregistrer les modifications</button>
+</form>
+
+<hr style="border-color: #333; margin: 25px 0;">
+
+<h2>Classement en direct</h2>
+<table>
+    <tr>
+        <th>Joueur</th>
+        <th>Départ</th>
+        <th>Statut</th>
+        <th>Temps</th>
+        <th>Essais</th>
+    </tr>
+    {% for j in classement %}
+    <tr>
+        <td>{{ j.nom }}</td>
+        <td>{{ j.heure_depart }}</td>
+        <td>{{ j.statut }}</td>
+        <td><strong>{{ j.temps_affiche }}</strong></td>
+        <td>{{ j.tentatives }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<form method="POST" onsubmit="return confirm('Effacer tous les scores ?');">
+    <input type="hidden" name="action" value="reset_players">
+    <button type="submit" class="danger">Réinitialiser les joueurs</button>
+</form>
+{% endblock %}

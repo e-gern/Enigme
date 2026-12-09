@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Bienvenue !</h1>
+<p>Entre ton prénom ou ton pseudo pour démarrer le chronomètre et découvrir l'énigme.</p>
+<form method="POST">
+    <input type="text" name="pseudo" placeholder="Ton pseudo..." required autofocus>
+    <button type="submit">Commencer l'énigme</button>
+</form>
+{% endblock %}

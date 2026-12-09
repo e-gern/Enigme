@@ -1,0 +1,19 @@
+{
+    "titre": "L'Énigme de la Soirée",
+    "contenu": "Je suis grand quand je suis jeune, et petit quand je suis vieux. Qui suis-je ?",
+    "reponse": "bougie",
+    "joueurs": {
+        "matheo": {
+            "debut": 1796764340.0012913,
+            "fin": 1796764514.3974555,
+            "temps_ecoule": 174.4,
+            "tentatives": 2
+        },
+        "admin": {
+            "debut": 1796764666.3835053,
+            "fin": null,
+            "temps_ecoule": null,
+            "tentatives": 0
+        }
+    }
+}

@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <span class="badge bg-primary fs-6">{{ t("team", group=group_name) }}</span>
+            <div class="d-flex gap-2">
+                {% if share_mode == 'all' %}
+                    <span class="badge bg-secondary fs-6">{{ t("mode_all") }}</span>
+                {% else %}
+                    <span class="badge bg-dark border border-info text-info fs-6">{{ t("role_badge", role=role, mode=share_mode) }}</span>
+                {% endif %}
+                {% if intergroup_enabled %}
+                    <span class="badge bg-dark border border-warning text-warning fs-6">{{ t("intergroup_badge", role=group_role) }}</span>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if group_info.solved %}
+            <div class="alert alert-success text-center fs-5 fw-bold">
+                🎉 {{ t("solved_banner") }}
+            </div>
+        {% endif %}
+
+        {% if feedback %}
+            <div class="alert alert-{{ feedback[0] }}">{{ feedback[1] }}</div>
+        {% endif %}
+
+        {% if share_mode == 'all' %}
+            <div class="card p-4 mb-4 shadow">
+                <h4 class="text-warning mb-2">{{ t("unified_title") }}</h4>
+                <p class="lead">{{ group_info.riddle }}</p>
+                <div class="row g-2 mb-3">
+                    <div class="col-sm-6"><strong>{{ t("keyword_label") }} :</strong> <code>{{ group_info.keyword }}</code></div>
+                    <div class="col-sm-6"><strong>{{ t("perm_label") }} :</strong> <code>{{ group_info.permutation }}</code></div>
+                </div>
+
+                <hr class="border-secondary my-3">
+
+                <h5 class="text-success mb-3">{{ t("main_workshop_title") }}</h5>
+                <div class="cipher-box text-center mb-3">{{ encrypted_text }}</div>
+
+                <form method="POST" class="mb-4">
+                    <input type="hidden" name="action" value="preview_decrypt">
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label small text-warning">{{ t("caesar_key_label") }}</label>
+                            <input type="text" name="keyword_input" value="{{ entered_keyword }}"
+                                   class="form-control bg-dark text-white border-secondary" placeholder="{{ t('caesar_placeholder') }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small text-info">{{ t("perm_label") }}</label>
+                            <input type="text" name="perm_input" value="{{ entered_perm }}"
+                                   class="form-control bg-dark text-white border-secondary" placeholder="{{ t('perm_placeholder') }}">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-outline-info w-100">{{ t("decrypt_preview_btn") }}</button>
+                </form>
+
+                {% if decrypted_preview %}
+                    <div class="p-3 rounded bg-black border border-secondary mb-3">
+                        <div class="small text-muted mb-1">{{ t("preview_label") }}</div>
+                        <div class="font-monospace text-light">{{ decrypted_preview }}</div>
+                    </div>
+                {% endif %}
+
+                <form method="POST">
+                    <input type="hidden" name="action" value="submit_solution">
+                    <label class="form-label">{{ t("final_solution_label") }}</label>
+                    <div class="input-group">
+                        <input type="text" name="solution" class="form-control bg-dark text-white border-secondary" required>
+                        <button class="btn btn-success fw-bold" type="submit">{{ t("validate_btn") }}</button>
+                    </div>
+                </form>
+            </div>
+        {% else %}
+            {% if share_mode == 'duo' and role == 2 %}
+                <div class="card p-4 mb-4 shadow">
+                    <h4 class="text-warning mb-2">{{ t("duo_title") }}</h4>
+                    <p class="lead">{{ group_info.riddle }}</p>
+                    <div class="cipher-box text-center mb-2">{{ group_info.permutation }}</div>
+                    <p class="small text-muted mb-0">{{ t("duo_hint") }}</p>
+                </div>
+            {% elif share_mode == 'trio' and role == 1 %}
+                <div class="card p-4 mb-4 shadow">
+                    <h4 class="text-warning mb-2">{{ t("trio_m1_title") }}</h4>
+                    <p class="lead">{{ group_info.riddle }}</p>
+                </div>
+            {% elif share_mode == 'trio' and role == 2 %}
+                <div class="card p-4 mb-4 shadow">
+                    <h4 class="text-info mb-2">{{ t("trio_m2_title") }}</h4>
+                    <div class="cipher-box text-center mb-2">{{ group_info.permutation }}</div>
+                </div>
+            {% endif %}
+
+            {% if can_decrypt_main %}
+                <div class="card p-4 mb-4 shadow">
+                    <h4 class="text-success mb-3">{{ t("main_workshop_title") }}</h4>
+                    <div class="cipher-box text-center mb-3">{{ encrypted_text }}</div>
+
+                    <form method="POST" class="mb-4">
+                        <input type="hidden" name="action" value="preview_decrypt">
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label small text-warning">{{ t("caesar_key_label") }}</label>
+                                <input type="text" name="keyword_input" value="{{ entered_keyword }}"
+                                       class="form-control bg-dark text-white border-secondary" placeholder="{{ t('caesar_placeholder') }}">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small text-info">{{ t("perm_label") }}</label>
+                                <input type="text" name="perm_input" value="{{ entered_perm }}"
+                                       class="form-control bg-dark text-white border-secondary" placeholder="{{ t('perm_placeholder') }}">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-outline-info w-100">{{ t("decrypt_preview_btn") }}</button>
+                    </form>
+
+                    {% if decrypted_preview %}
+                        <div class="p-3 rounded bg-black border border-secondary mb-3">
+                            <div class="small text-muted mb-1">{{ t("preview_label") }}</div>
+                            <div class="font-monospace text-light">{{ decrypted_preview }}</div>
+                        </div>
+                    {% endif %}
+
+                    <form method="POST">
+                        <input type="hidden" name="action" value="submit_solution">
+                        <label class="form-label">{{ t("final_solution_label") }}</label>
+                        <div class="input-group">
+                            <input type="text" name="solution" class="form-control bg-dark text-white border-secondary" required>
+                            <button class="btn btn-success fw-bold" type="submit">{{ t("validate_btn") }}</button>
+                        </div>
+                    </form>
+                </div>
+            {% endif %}
+        {% endif %}
+
+        {% if intergroup_enabled %}
+            <div class="card p-4 shadow border-warning">
+                <h4 class="text-warning mb-2">{{ t("intergroup_title") }}</h4>
+                {% if group_role == 1 %}
+                    <p class="mb-0">{{ t("intergroup_g1", riddle=group_info.riddle) }}</p>
+                {% elif group_role == 2 %}
+                    <p class="mb-2">{{ t("intergroup_g2") }}</p>
+                    <div class="cipher-box text-center">{{ group_info.permutation }}</div>
+                {% else %}
+                    <div class="cipher-box text-center mb-3">{{ encrypted_code_6 }}</div>
+                    <form method="POST" class="mb-3">
+                        <input type="hidden" name="action" value="preview_code">
+                        <div class="row g-2 mb-2">
+                            <div class="col-md-6">
+                                <input type="text" name="keyword_input" value="{{ entered_keyword }}"
+                                       class="form-control bg-dark text-white border-secondary" placeholder="{{ t('intergroup_kw_placeholder') }}">
+                            </div>
+                            <div class="col-md-6">
+                                <input type="text" name="perm_input" value="{{ entered_perm }}"
+                                       class="form-control bg-dark text-white border-secondary" placeholder="{{ t('intergroup_perm_placeholder') }}">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-outline-warning w-100">{{ t("test_code_btn") }}</button>
+                    </form>
+                    {% if decrypted_code_preview %}
+                        <div class="p-3 rounded bg-black border border-secondary mb-3 text-center">
+                            <div class="small text-muted">{{ t("preview_short") }}</div>
+                            <div class="fs-4 font-monospace text-info">{{ decrypted_code_preview }}</div>
+                        </div>
+                    {% endif %}
+                    <form method="POST">
+                        <input type="hidden" name="action" value="submit_code">
+                        <div class="input-group">
+                            <input type="text" name="code_guess" maxlength="6"
+                                   class="form-control bg-dark text-white border-secondary text-uppercase"
+                                   placeholder="{{ t('code_placeholder') }}" required>
+                            <button class="btn btn-warning fw-bold" type="submit">{{ t("validate_code_btn") }}</button>
+                        </div>
+                    </form>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

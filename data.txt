@@ -1,0 +1,42 @@
+{
+    "main_enigma": "Le trésor de ce soir se trouve parmi vous. Vous devrez travailler ensemble pour réussir à le trouver.",
+    "main_solution": "FAMILLE",
+    "final_enigma": {
+        "riddle": "Je n'ai ni bouche ni oreilles, mais je parle quand on me lit et je garde les secrets. Qui suis-je ?",
+        "keyword": "LIVRE",
+        "permutation": "3-1-5-2-4",
+        "plaintext": "Chere famille Je souhaite vous faire part de mon cadeau de Noel. Cette enigme est mon cadeau pour vous montrer a quel point je me sens bien avec vous. Ca est une experience tres belle, empreinte de confort et de amour.  Les chocolats dans la boite sont le prix de consolation pour le grand effort.",
+        "solution": "LUMIER",
+        "solved": false
+    },
+    "groups": {
+        "Les Renards": {
+            "riddle": "Je suis grand quand je suis jeune, et petit quand je suis vieux. Qui suis-je ?",
+            "keyword": "BOUGIE",
+            "permutation": "3-1-5-2-4",
+            "solved": false
+        },
+        "Les Hiboux": {
+            "riddle": "Je guide les marins dans la nuit sans jamais quitter la côte. Qui suis-je ?",
+            "keyword": "PHARE",
+            "permutation": "5-2-4-1-3",
+            "solved": false
+        },
+        "Les Lynx": {
+            "riddle": "J'ouvre les portes sans faire de bruit et je suis souvent en métal. Qui suis-je ?",
+            "keyword": "CLAIR",
+            "permutation": "2-4-1-5-3",
+            "solved": false
+        }
+    },
+    "players": {
+        "Raphi-le-gros-bg": "Les Renards",
+        "Loulou": "Les Hiboux",
+        "Math": "Les Lynx",
+        "Nataloche": "Les Hiboux",
+        "Nini": "Les Renards",
+        "Titi27": "Les Lynx",
+        "Lucas": "Les Renards"
+    },
+    "role_overrides": {}
+}

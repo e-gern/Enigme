@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-4">
+        <div class="card p-4 shadow">
+            <h4 class="mb-3 text-center">{{ t("admin_title") }}</h4>
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label small text-muted">{{ t("password_label") }}</label>
+                    <input type="password" name="password" class="form-control bg-dark text-white border-secondary" placeholder="{{ t('password_label') }}" required autofocus>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">{{ t("login_btn") }}</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,19 +1,37 @@
 {
-    "titre": "L'Énigme de la Soirée",
-    "contenu": "Je suis grand quand je suis jeune, et petit quand je suis vieux. Qui suis-je ?",
-    "reponse": "bougie",
-    "joueurs": {
-        "matheo": {
-            "debut": 1796764340.0012913,
-            "fin": 1796764514.3974555,
-            "temps_ecoule": 174.4,
-            "tentatives": 2
+    "main_enigma": "Le trésor est caché sous la table du salon derrière le vase bleu.",
+    "main_solution": "VASE BLEU",
+    "code_5": "BRAVO",
+    "intergroup_enabled": true,
+    "group_share_mode": "all",
+    "groups": {
+        "Blue": {
+            "riddle": "Je suis grand quand je suis jeune, et petit quand je suis vieux. Qui suis-je ?",
+            "keyword": "BOUGIE",
+            "permutation": "6-4-2-1-3-5",
+            "solved": false
         },
-        "admin": {
-            "debut": 1796764666.3835053,
-            "fin": null,
-            "temps_ecoule": null,
-            "tentatives": 0
+        "Rouge": {
+            "riddle": "Je guide les marins dans la nuit sans jamais quitter la côte. Qui suis-je ?",
+            "keyword": "PHARE",
+            "permutation": "1-3-5-6-2-4",
+            "solved": false
+        },
+        "Vert": {
+            "riddle": "J'ouvre les portes sans faire de bruit et je suis souvent en métal. Qui suis-je ?",
+            "keyword": "CLAIR",
+            "permutation": "1-4-2-5-3-6",
+            "solved": false
         }
-    }
+    },
+    "players": {
+        "Lucas": "Blue"
+    },
+    "role_overrides": {
+        "Lucas": 3
+    },
+    "group_role_overrides": {
+        "Blue": 1
+    },
+    "code_6": "TRESOR"
 }

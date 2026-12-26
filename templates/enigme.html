@@ -1,9 +1,18 @@
 {% extends "base.html" %}
 {% block content %}
-<p style="color: #888; font-size: 14px;">Joueur : <strong>{{ pseudo }}</strong></p>
-<h1>{{ titre }}</h1>
-<div class="alert" style="white-space: pre-line; font-size: 18px; line-height: 1.5;">
-    {{ contenu }}
+<p style="color: #aaa; font-size: 14px;">
+    Joueur : <strong>{{ pseudo }}</strong> · <strong>{{ groupe.nom }}</strong>
+</p>
+
+<h1>{{ enigme.titre }}</h1>
+
+<div class="alert">
+    <h3 style="margin-bottom: 10px;">Énigme chiffrée de votre groupe</h3>
+    <p style="margin: 0 0 8px;"><strong>Clé du groupe :</strong> <code>{{ groupe.cle }}</code></p>
+    <p style="margin: 0 0 8px;"><strong>Positions des colonnes (1 à {{ groupe.positions_colonnes | length }}) :</strong> <code>{{ groupe.positions_texte }}</code></p>
+    <p style="margin: 0 0 10px;"><strong>Ordre de lecture des colonnes :</strong> <code>{{ groupe.ordre_lecture | join(" -> ") }}</code></p>
+    <p style="margin: 0 0 6px;"><strong>Énigme chiffrée :</strong></p>
+    <div class="cipher-box">{{ groupe.texte_chiffre }}</div>
 </div>
 
 {% if message %}
@@ -12,10 +21,22 @@
 
 {% if not succes %}
     <form method="POST">
-        <input type="text" name="reponse" placeholder="Ta réponse..." required autocomplete="off">
+        <label>Réponse à l'énigme :</label>
+        <input type="text" name="reponse" placeholder="Entrez la réponse..." required autocomplete="off">
         <button type="submit">Valider la réponse</button>
     </form>
 {% else %}
-    <p>Temps final enregistré : <strong>{{ temps }} secondes</strong>.</p>
+    <p>Temps de résolution enregistré : <strong>{{ temps }} secondes</strong>.</p>
 {% endif %}
+
+<div class="code-box">
+    {% if debloque %}
+        <p style="margin: 0 0 8px; color: #03dac6;"><strong>Code final à 5 caractères débloqué :</strong></p>
+        <div class="code-5">{{ code_final }}</div>
+    {% else %}
+        <p style="margin: 0; color: #ccc;">
+            🔒 <strong>Code final à 5 caractères verrouillé :</strong> disponible dès que les 3 groupes ont résolu l'énigme.
+        </p>
+    {% endif %}
+</div>
 {% endblock %}

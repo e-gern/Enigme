@@ -1,9 +1,32 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Bienvenue !</h1>
-<p>Entre ton prénom ou ton pseudo pour démarrer le chronomètre et découvrir l'énigme.</p>
-<form method="POST">
-    <input type="text" name="pseudo" placeholder="Ton pseudo..." required autofocus>
-    <button type="submit">Commencer l'énigme</button>
-</form>
+<div class="row g-4 justify-content-center align-items-center">
+    <div class="col-md-5 text-center">
+        <div class="card p-4 shadow">
+            <h4 class="mb-3">{{ t("join_game") }}</h4>
+            <img src="{{ url_for('static', filename='qr_code.png') }}" alt="{{ t('qr_alt') }}" class="img-fluid mx-auto mb-3 bg-white p-2 rounded" style="max-width: 220px;">
+            <p class="text-muted small mb-0">{{ t("scan_hint") }}</p>
+            <code class="text-info fs-6">{{ server_url }}</code>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card p-4 shadow">
+            <h3 class="mb-3">{{ t("signup") }}</h3>
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">{{ t("pseudo_label") }}</label>
+                    <input type="text" name="pseudo" class="form-control bg-dark text-white border-secondary" required placeholder="{{ t('pseudo_placeholder') }}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">{{ t("team_assignment") }}</label>
+                    <div class="form-control bg-dark text-info border-secondary">
+                        🎲 {{ t("random_balanced", count=groups | length) }}
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-success w-100 fw-bold">{{ t("enter_game") }}</button>
+            </form>
+        </div>
+    </div>
+</div>
 {% endblock %}

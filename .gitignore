@@ -1,0 +1,32 @@
+# Environnements virtuels & caches Python
+.venv/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Pytest & couverture
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Données de jeu & artefacts générés au lancement
+data/data.json
+data/*.tmp
+soiree_enigme/static/qr_code.png
+.secret_key
+
+# Variables d'environnement & éditeurs
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store

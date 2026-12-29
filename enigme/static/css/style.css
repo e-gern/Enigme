@@ -1,0 +1,57 @@
+:root {
+  --bg-page: #121212;
+  --bg-card: #1e1e1e;
+  --bg-cipher: #000000;
+  --border-subtle: #333333;
+  --text-main: #f8f9fa;
+  --text-cipher: #00ff88;
+  --accent-warning: #ffc107;
+  --accent-success: #198754;
+  --accent-info: #0dcaf0;
+  --radius-md: 8px;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+}
+
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+}
+
+.cipher-box {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 2px;
+  font-size: 1.15rem;
+  background-color: var(--bg-cipher);
+  color: var(--text-cipher);
+  padding: 15px;
+  border-radius: var(--radius-md);
+  word-break: break-word;
+}
+
+.qr-preview {
+  max-width: 220px;
+}
+
+.state-locked {
+  border-color: var(--border-subtle);
+  opacity: 0.9;
+}
+
+.state-active {
+  border-color: var(--accent-warning);
+}
+
+.state-solved {
+  border-color: var(--accent-success);
+}
+
+@media (min-width: 576px) {
+  .cipher-box {
+    font-size: 1.2rem;
+  }
+}
